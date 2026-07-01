@@ -122,7 +122,7 @@ const HEADLINES = [
   "Founder announces journey has just begun, again, for the sixth time",
 ];
 
-const fmtMoney = (n) => {
+export const fmtMoney = (n) => {
   const abs = Math.abs(n);
   const sign = n < 0 ? "-" : "";
   if (abs >= 1_000_000_000) return `${sign}$${(abs / 1_000_000_000).toFixed(2)}B`;
@@ -131,7 +131,7 @@ const fmtMoney = (n) => {
   return `${sign}$${Math.round(abs)}`;
 };
 
-const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+export const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 // action label tiers by sanity
 const ACTION_DEFS = [
