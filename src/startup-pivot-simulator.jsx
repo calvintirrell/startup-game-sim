@@ -417,7 +417,7 @@ export default function StartupPivotSimulator() {
   ];
 
   const Bar = ({ value, color, danger }) => (
-    <div className="h-2 w-full rounded-full bg-gray-200 overflow-hidden">
+    <div className="h-3.5 w-full rounded-full bg-gray-200 overflow-hidden">
       <div
         className="h-full rounded-full transition-all duration-300"
         style={{ width: `${clamp(value, 0, 100)}%`, background: danger && value < 25 ? "#E03131" : color }}
@@ -551,34 +551,43 @@ export default function StartupPivotSimulator() {
       <div className="max-w-5xl mx-auto px-4 mt-4">
         {/* Metrics */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
-          <div className="bg-white rounded-xl border border-gray-200 p-3 col-span-2 md:col-span-1">
-            <div className="text-xs text-gray-500 flex justify-between">
+          <div className="bg-white rounded-xl border border-gray-200 p-4 col-span-2 md:col-span-1">
+            <div className="text-sm font-medium text-gray-500 flex justify-between items-baseline mb-1">
               <span>Cash</span>
-              <span className={runwaySec < 30 ? "text-red-600 font-semibold" : ""}>
+              <span className={`text-xs ${runwaySec < 30 ? "text-red-600 font-semibold" : ""}`}>
                 {netBurn > 0 ? `${Math.max(0, Math.floor(runwaySec / 30))} mo runway` : "profitable ?!"}
               </span>
             </div>
-            <div className={`font-mono font-bold text-lg ${g.cash < g.burn ? "text-red-600" : ""}`}>{fmtMoney(g.cash)}</div>
-            <div className="text-xs text-gray-400 font-mono">net {fmtMoney(netBurn)}/mo</div>
+            <div className={`font-mono font-bold text-3xl ${g.cash < g.burn ? "text-red-600" : ""}`}>{fmtMoney(g.cash)}</div>
+            <div className="text-xs text-gray-400 font-mono mt-1">net {fmtMoney(netBurn)}/mo</div>
           </div>
-          <div className="bg-white rounded-xl border border-gray-200 p-3">
-            <div className="text-xs text-gray-500 mb-1.5">Traction {Math.round(g.traction)}</div>
+          <div className="bg-white rounded-xl border border-gray-200 p-4">
+            <div className="flex justify-between items-baseline mb-2">
+              <span className="text-sm font-medium text-gray-500">Traction</span>
+              <span className="font-mono font-bold text-3xl">{Math.round(g.traction)}</span>
+            </div>
             <Bar value={g.traction} color="#12B886" />
-            <div className="text-xs text-gray-400 mt-1 font-mono">rev {fmtMoney(revenue)}/mo</div>
+            <div className="text-xs text-gray-400 mt-1.5 font-mono">rev {fmtMoney(revenue)}/mo</div>
           </div>
-          <div className="bg-white rounded-xl border border-gray-200 p-3">
-            <div className="text-xs text-gray-500 mb-1.5">Hype {Math.round(g.hype)}</div>
+          <div className="bg-white rounded-xl border border-gray-200 p-4">
+            <div className="flex justify-between items-baseline mb-2">
+              <span className="text-sm font-medium text-gray-500">Hype</span>
+              <span className="font-mono font-bold text-3xl">{Math.round(g.hype)}</span>
+            </div>
             <Bar value={g.hype} color={era.color} />
-            <div className="text-xs text-gray-400 mt-1">decays constantly</div>
+            <div className="text-xs text-gray-400 mt-1.5">decays constantly</div>
           </div>
-          <div className="bg-white rounded-xl border border-gray-200 p-3">
-            <div className="text-xs text-gray-500 mb-1.5">Sanity {Math.round(g.sanity)}</div>
+          <div className="bg-white rounded-xl border border-gray-200 p-4">
+            <div className="flex justify-between items-baseline mb-2">
+              <span className="text-sm font-medium text-gray-500">Sanity</span>
+              <span className="font-mono font-bold text-3xl">{Math.round(g.sanity)}</span>
+            </div>
             <Bar value={g.sanity} color="#7048E8" danger />
-            <div className="text-xs text-gray-400 mt-1">{sanityTier === 0 ? "hanging in there" : sanityTier === 1 ? "tired" : "concerning"}</div>
+            <div className="text-xs text-gray-400 mt-1.5">{sanityTier === 0 ? "hanging in there" : sanityTier === 1 ? "tired" : "concerning"}</div>
           </div>
-          <div className="bg-white rounded-xl border border-gray-200 p-3">
-            <div className="text-xs text-gray-500 mb-1.5">Burn</div>
-            <div className="font-mono font-bold">{fmtMoney(g.burn)}<span className="text-xs text-gray-400">/mo</span></div>
+          <div className="bg-white rounded-xl border border-gray-200 p-4">
+            <div className="text-sm font-medium text-gray-500 mb-1">Burn</div>
+            <div className="font-mono font-bold text-3xl">{fmtMoney(g.burn)}<span className="text-sm text-gray-400 font-normal">/mo</span></div>
             {g.fraud > 12 && <div className="text-xs text-red-500 mt-1">👀 someone's counting users</div>}
           </div>
         </div>

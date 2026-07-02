@@ -64,14 +64,17 @@ describe("gameplay", () => {
 
   const tick = (ms) => act(() => vi.advanceTimersByTime(ms));
 
+  // big numeric readout sits right next to its metric label
+  const statValue = (label) => screen.getByText(label).nextSibling.textContent;
+
   it("starts as DogWalkr with initial metrics and log", () => {
     startGame();
     expect(screen.getByText("DogWalkr")).toBeInTheDocument();
     expect(screen.getByText("Dog walking, simplified.")).toBeInTheDocument();
     expect(screen.getByText("Pre-seed")).toBeInTheDocument();
-    expect(screen.getByText("Traction 12")).toBeInTheDocument();
-    expect(screen.getByText("Hype 20")).toBeInTheDocument();
-    expect(screen.getByText("Sanity 100")).toBeInTheDocument();
+    expect(statValue("Traction")).toBe("12");
+    expect(statValue("Hype")).toBe("20");
+    expect(statValue("Sanity")).toBe("100");
     expect(screen.getByText("• Incorporated in Delaware. It begins.")).toBeInTheDocument();
     expect(screen.getByText("Founder actions")).toBeInTheDocument();
     expect(screen.getByText("Exit opportunities")).toBeInTheDocument();
@@ -102,7 +105,7 @@ describe("gameplay", () => {
     expect(
       screen.getByText("• Your post did numbers. The numbers were mostly bots. Still counts.")
     ).toBeInTheDocument();
-    expect(screen.getByText("Hype 27")).toBeInTheDocument(); // 20 + 5 + 0.5*4
+    expect(statValue("Hype")).toBe("27"); // 20 + 5 + 0.5*4
   });
 
   it("a ratioed post costs hype", () => {
@@ -112,7 +115,7 @@ describe("gameplay", () => {
     expect(
       screen.getByText("• Ratioed by an anonymous account with a Roman statue avatar.")
     ).toBeInTheDocument();
-    expect(screen.getByText("Hype 13")).toBeInTheDocument(); // 20 - 7
+    expect(statValue("Hype")).toBe("13"); // 20 - 7
   });
 
   it("locks exits until their requirements are met", () => {
